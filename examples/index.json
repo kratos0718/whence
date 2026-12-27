@@ -1,0 +1,56 @@
+[
+  {
+    "id": "train_timetable",
+    "file": "train_timetable.py",
+    "title": "The local that lost a stop",
+    "hook": "Train 102 is a slow local, but its route is 48 minutes long and skips Lonavala.",
+    "stdin": "",
+    "click": "the 48 printed on the 102 line",
+    "cause_line": 6
+  },
+  {
+    "id": "shop_bill",
+    "file": "shop_bill.py",
+    "title": "The shared cart",
+    "hook": "Ravi ordered one coffee, but his bill shows 89.25.",
+    "stdin": "",
+    "click": "the 89.25 printed on Ravi's line",
+    "cause_line": 5
+  },
+  {
+    "id": "cricket_averages",
+    "file": "cricket_averages.py",
+    "title": "The rounded average",
+    "hook": "Arjun's three dismissals (45, 78, 12) should average 45.00, but the scorecard says 43.33.",
+    "stdin": "",
+    "click": "the average 43.33 printed for Arjun",
+    "cause_line": 13
+  },
+  {
+    "id": "photo_booking",
+    "file": "photo_booking.py",
+    "title": "The quote that did not change",
+    "hook": "Rohit booked three days, but his quote matches the one-day price.",
+    "stdin": "Ananya,gold,1\nRohit,gold,3\nDeepa,basic,2\nVikram,royal,2\n",
+    "click": "the Rs 28000 printed on Rohit's line",
+    "cause_line": 9
+  },
+  {
+    "id": "electricity_bill",
+    "file": "electricity_bill.py",
+    "title": "The late fee that never came",
+    "hook": "Paid six days late, but no late fee is added to the bill. Click the Rs 1300.0 on the day 15 line, then the faded line 12 to ask why the fee was not added.",
+    "stdin": "120:12 80:9 200:15\n",
+    "click": "the Rs 1300.0 printed on the day 15 line",
+    "cause_line": 3
+  },
+  {
+    "id": "parking_fee",
+    "file": "parking_fee.py",
+    "title": "Monday at the weekend rate",
+    "hook": "Monday cars pay the weekend rate.",
+    "stdin": "",
+    "click": "the Rs 35 printed on the MH-12 line",
+    "cause_line": 8
+  }
+]

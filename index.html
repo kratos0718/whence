@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whence: why did this value come out wrong?</title>
+<meta name="description" content="Whence is a Python debugger that answers why. Click a value and see the lines that produced it in one real run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="#start">whence</a>
+    <p class="engine" id="engine">Python starts fresh for each run.</p>
+  </header>
+
+  <main id="start">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Click a wrong number. See why.</h1>
+      <p class="lede">It follows a value back through one run and fades the rest.</p>
+      <div class="examples" id="examples" role="group" aria-label="Examples"></div>
+      <p class="hook" id="hook"></p>
+    </section>
+
+    <section class="stage" aria-label="Program and its thread">
+      <div class="program">
+        <div class="panel-head">
+          <h2 id="title">Program</h2>
+          <button type="button" class="btn" id="edit">Edit this code</button>
+        </div>
+        <ol class="code" id="code"></ol>
+        <noscript><p class="hook">The program and its thread are drawn by JavaScript. Turn scripting on to trace a run.</p></noscript>
+        <form class="editor" id="editor" hidden>
+          <label for="src">Program</label>
+          <textarea id="src" rows="14" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+          <label for="stdin">Input, for input() calls</label>
+          <textarea id="stdin" rows="2" spellcheck="false"></textarea>
+          <div class="row">
+            <button type="submit" class="btn btn-primary">Run</button>
+            <button type="button" class="btn" id="cancel">Back to the example</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="readout">
+        <div class="block printed">
+          <h2>Output</h2>
+          <div class="output" id="output" aria-label="Printed output, with numbers you can click"></div>
+        </div>
+        <div class="block">
+          <div class="panel-head">
+            <h2>The thread</h2>
+            <button type="button" class="btn" id="back" disabled>Back</button>
+          </div>
+          <p class="help">Up and down arrows step through the thread. Click a value to follow it back.</p>
+          <p class="first" id="first" hidden></p>
+          <p class="note" id="note" aria-live="polite"></p>
+          <ol class="steps" id="steps"></ol>
+        </div>
+      </div>
+    </section>
+    <p class="status" id="status" role="status"></p>
+  </main>
+
+  <footer class="credit">
+    <p>Whence does dynamic program slicing: it keeps the lines one run actually used. The idea comes from Weiser’s program slicing and the Whyline by Ko and Myers. Python Tutor, the slicer in The Debugging Book, Cyberbrain and ipyflow work on related questions.</p>
+    <p><a href="https://github.com/kratos0718/whence">Source code, benchmark and limits</a></p>
+  </footer>
+</div>
+<script src="web/app.js" defer></script>
+</body>
+</html>

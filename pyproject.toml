@@ -1,0 +1,31 @@
+# Whence. Standard library only at run time. Tests: python3 -m pytest tests
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whence"
+version = "0.1.0"
+description = "Click a wrong value in a Python program and see the lines that caused it."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+whence = "whence.__main__:main"          # python3 -m whence FILE  (the engine's command line)
+whence-mcp = "whence.mcp_server:main"    # the MCP server, started from the folder it should serve
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+# The entry point is named like the module, so `-p whence.pytest_plugin` does not register it twice.
+[project.entry-points.pytest11]
+"whence.pytest_plugin" = "whence.pytest_plugin"
+
+[tool.setuptools]
+packages = ["whence"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

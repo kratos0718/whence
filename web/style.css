@@ -1,0 +1,661 @@
+/* Tokens. Light is the default; the dark palette follows the system setting. */
+:root {
+  --color-paper: oklch(99.5% 0.003 100);
+  --color-paper-2: oklch(97% 0.004 100);
+  --color-paper-3: oklch(94% 0.006 100);
+  --color-ink: oklch(16% 0 0);
+  --color-ink-2: oklch(28% 0 0);
+  --color-muted: oklch(44% 0 0);
+  --color-rule: oklch(89% 0.004 100);
+  --color-accent: oklch(50% 0.095 188);
+  --color-accent-ink: oklch(99.5% 0.003 100);
+  --color-accent-soft: oklch(93% 0.05 190);
+  --color-accent-soft-ink: oklch(27% 0.045 190);
+  --color-focus: oklch(50% 0.095 188);
+
+  --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --dur-micro: 160ms;
+  --dur-thread: 620ms;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(16% 0 0);
+    --color-paper-2: oklch(20% 0 0);
+    --color-paper-3: oklch(25% 0 0);
+    --color-ink: oklch(96% 0 0);
+    --color-ink-2: oklch(86% 0 0);
+    --color-muted: oklch(70% 0 0);
+    --color-rule: oklch(34% 0 0);
+    --color-accent: oklch(80% 0.11 188);
+    --color-accent-ink: oklch(16% 0 0);
+    --color-accent-soft: oklch(30% 0.05 190);
+    --color-accent-soft-ink: oklch(92% 0.04 190);
+    --color-focus: oklch(80% 0.11 188);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  scrollbar-color: var(--color-rule) var(--color-paper-2);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font: 400 1rem/1.55 var(--font-display);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+
+h2 {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration-color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Header */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.1rem;
+}
+
+.wordmark {
+  color: var(--color-ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.engine {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+/* Hero: the headline, one sentence and the example choices fit at 1280 x 800. */
+.hero {
+  padding-top: clamp(1rem, 3vh, 2rem);
+}
+
+.hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.6rem);
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  margin-top: 0.75rem;
+  max-width: 44ch;
+  color: var(--color-ink-2);
+  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.chip {
+  padding: 0.45rem 0.9rem;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font: 600 0.9375rem/1.2 var(--font-display);
+  cursor: pointer;
+  transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro);
+}
+
+.chip:hover {
+  border-color: var(--color-ink);
+}
+
+.chip:active {
+  background: var(--color-paper-3);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Stage: the program on the left, what it printed and the thread on the right. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 2.4rem;
+}
+
+.hook {
+  margin-top: 0.75rem;
+  min-height: 1lh;
+  color: var(--color-ink-2);
+  font-size: 0.9375rem;
+}
+
+.btn {
+  padding: 0.5rem 0.9rem;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font: 600 0.9375rem/1.2 var(--font-display);
+  cursor: pointer;
+  transition: border-color var(--dur-micro), background-color var(--dur-micro);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--color-ink);
+}
+
+.btn:active:not(:disabled) {
+  background: var(--color-paper-3);
+}
+
+.btn:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn-primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-ink-2);
+  border-color: var(--color-ink-2);
+}
+
+/* The program: a well with the thread running down its gutter. */
+.code {
+  position: relative;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  font: 400 0.9375rem/1.6 var(--font-code);
+}
+
+.code li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+}
+
+.code .row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.05rem 1rem 0.05rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.code .n {
+  text-align: right;
+  color: var(--color-muted);
+}
+
+.code .t {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A line that never ran is underlined dashed, not greyed out. */
+.code li.never .t {
+  text-decoration: underline dashed var(--color-rule);
+  text-underline-offset: 0.3em;
+}
+
+/* Lines on the thread: ink text, a teal number and a square on the rail. */
+.code li.in {
+  color: var(--color-ink);
+}
+
+.code li.in .n {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.code li.in::before {
+  content: "";
+  position: absolute;
+  left: calc(0.5rem - 4px);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  background: var(--color-accent);
+}
+
+.code li.current {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+}
+
+.code li.current .n {
+  color: var(--color-accent-soft-ink);
+}
+
+.code li.current::before {
+  background: var(--color-ink);
+}
+
+.code .row:focus-visible {
+  outline-offset: -2px;
+}
+
+.code .row:active {
+  background: var(--color-paper-3);
+}
+
+.rail {
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  width: 2px;
+  background: var(--color-accent);
+  transform-origin: top;
+  animation: grow var(--dur-thread) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  pointer-events: none;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Editor */
+.editor {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.editor[hidden] {
+  display: none;
+}
+
+.editor label {
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.editor textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font: 400 0.9375rem/1.6 var(--font-code);
+  caret-color: var(--color-accent);
+  resize: vertical;
+}
+
+.editor .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Readout */
+.readout {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.block {
+  min-width: 0;
+}
+
+.block > h2 {
+  margin-bottom: 0.6rem;
+}
+
+.output {
+  padding: 0.75rem 1rem;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  font: 400 0.9375rem/1.6 var(--font-code);
+  overflow-wrap: anywhere;
+}
+
+.out-line {
+  white-space: pre-wrap;
+}
+
+.out-line.muted,
+.out-line.stderr {
+  color: var(--color-muted);
+}
+
+.error {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-ink);
+  font: 400 0.9375rem/1.5 var(--font-code);
+}
+
+.num,
+.val,
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.num {
+  font: inherit;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* The number the example starts from: a box, so it reads as "click this". */
+.num.aim {
+  box-shadow: 0 0 0 2px var(--color-accent);
+  border-radius: 2px;
+}
+
+.val {
+  font: inherit;
+  border-bottom: var(--rule-hair) solid var(--color-accent);
+}
+
+.link {
+  font: inherit;
+  color: var(--color-accent);
+}
+
+.num:hover,
+.val:hover,
+.link:hover {
+  color: var(--color-accent);
+}
+
+.help {
+  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* The shortlist of lines to read first. */
+.first {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.first[hidden] {
+  display: none;
+}
+
+.first-label {
+  margin-right: 0.25rem;
+  font-weight: 600;
+}
+
+.first-line {
+  min-width: 2.4rem;
+  padding: 0.35rem 0.6rem;
+  border: var(--rule-hair) solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font: 600 0.9375rem/1.2 var(--font-code);
+  cursor: pointer;
+}
+
+.first-hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.note {
+  min-height: 1lh;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.note:empty {
+  border-left-color: var(--color-paper);
+}
+
+/* Steps: one row per event, nearest cause first, the active row ruled. */
+.steps {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 0.8rem 0.5rem 0.8rem 0.75rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition: box-shadow var(--dur-micro), background-color var(--dur-micro);
+}
+
+.step.is-active {
+  background: var(--color-paper-2);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
+.step-line:active {
+  color: var(--color-accent);
+}
+
+.step-line {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: 600 0.875rem/1.5 var(--font-code);
+  text-align: left;
+  cursor: pointer;
+}
+
+.step.is-active .step-line {
+  color: var(--color-accent);
+}
+
+.step-text {
+  min-width: 0;
+  color: var(--color-ink-2);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  padding: 0.8rem 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.status {
+  min-height: 1lh;
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.credit {
+  margin-top: 2rem;
+  padding: 1.25rem 0 2.5rem;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  max-width: 80ch;
+}
+
+.credit a {
+  color: var(--color-ink);
+}
+
+/* Narrow screens: one column. What was printed comes first, because that is what to tap. */
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .readout {
+    display: contents;
+  }
+
+  .printed {
+    order: -1;
+  }
+
+  .examples {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1rem;
+    padding: 0.2rem 1rem 0.5rem;
+  }
+
+  .chip {
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .engine {
+    text-align: left;
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .code .row {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}

@@ -10,7 +10,7 @@ It uses dynamic program slicing, not an AI model, and needs only the Python stan
 
 ## Try it from the command line
 
-You need Python 3.10 or later. The tests ran on Python 3.12, 3.13 and 3.14. Python 3.10 and 3.11 were not tested.
+You need Python 3.10 or later. The tests run on Python 3.10 to 3.14.
 
 From the project folder, ask why line 12 of a bundled example did not run. The program reads its input from a pipe:
 

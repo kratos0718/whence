@@ -2,6 +2,7 @@
 import glob
 import os
 import re
+import subprocess
 import tempfile
 import uuid
 
@@ -216,7 +217,8 @@ def test_timeout_removes_temp_file_and_kills_grandchildren(project):
     after = set(glob.glob(os.path.join(tempfile.gettempdir(), "whence-*")))
     assert "did not finish within 2" in out
     assert after - before == set()
-    ps = os.popen(f"pgrep -f {marker}").read().strip()
+    # No shell: on Linux, pgrep would find the shell that carries the marker in its own command line.
+    ps = subprocess.run(["pgrep", "-f", marker], capture_output=True, text=True).stdout.strip()
     assert ps == "", f"grandchild still running: {ps}"
 
 

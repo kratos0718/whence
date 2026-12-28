@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whence: why did this value come out wrong?</title>
 <meta name="description" content="Whence is a Python debugger that answers why. Click a value and see the lines that produced it in one real run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kratos0718.github.io/whence/">
+<meta property="og:title" content="Click a wrong number. See why.">
+<meta property="og:description" content="A Python debugger that follows a wrong value back to the lines that caused it. Runs in your browser, no AI inside.">
+<meta property="og:image" content="https://kratos0718.github.io/whence/web/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Whence page: a printed 48 is boxed, and the program lines that produced it are lit.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kratos0718.github.io/whence/">
+<link rel="icon" href="web/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -29,7 +40,10 @@
       <div class="program">
         <div class="panel-head">
           <h2 id="title">Program</h2>
-          <button type="button" class="btn" id="edit">Edit this code</button>
+          <div class="actions">
+            <button type="button" class="btn" id="share">Copy link</button>
+            <button type="button" class="btn" id="edit">Edit this code</button>
+          </div>
         </div>
         <ol class="code" id="code"></ol>
         <noscript><p class="hook">The program and its thread are drawn by JavaScript. Turn scripting on to trace a run.</p></noscript>
@@ -67,7 +81,7 @@
 
   <footer class="credit">
     <p>Whence does dynamic program slicing: it keeps the lines one run actually used. The idea comes from Weiser’s program slicing and the Whyline by Ko and Myers. Python Tutor, the slicer in The Debugging Book, Cyberbrain and ipyflow work on related questions.</p>
-    <p><a href="https://github.com/kratos0718/whence">Source code, benchmark and limits</a></p>
+    <p><a href="https://github.com/kratos0718/whence">Source code, benchmark and limits</a>. Did it point you to the wrong lines? Press Copy link and <a href="https://github.com/kratos0718/whence/issues/new">send me the program</a>.</p>
   </footer>
 </div>
 <script src="web/app.js" defer></script>

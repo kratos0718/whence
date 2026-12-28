@@ -15,3 +15,4 @@ jobs:
       - run: python -m pip install -e . "pytest>=8"
       - run: python -m pytest tests
       - run: node tests/why_check.cjs
+      - run: node tests/link_check.cjs

@@ -210,6 +210,12 @@ a:hover {
   font-size: 0.9375rem;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .btn {
   padding: 0.5rem 0.9rem;
   border: var(--rule-hair) solid var(--color-rule);

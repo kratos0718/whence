@@ -152,9 +152,10 @@ Whence builds on or relates to earlier work, and it does not claim to be first: 
 python3 -m unittest tests.test_engine tests.test_cli
 python3 -m pytest tests
 node tests/why_check.cjs
+node tests/link_check.cjs
 ```
 
-The first command runs 148 tests and needs only Python. The second needs pytest and runs all 215. The third needs Node.js and compares 725 answers and line orders from the page with the Python engine on the six examples.
+The first command runs 148 tests and needs only Python. The second needs pytest and runs all 215. The third needs Node.js and compares 725 answers and line orders from the page with the Python engine on the six examples. The fourth checks that a program put in a link comes back unchanged.
 
 ## Layout
 

@@ -85,6 +85,27 @@ function inbound(e, byId, only) {
   return out;
 }
 
+// A program packed into the part of a link after "#", which browsers do not send to the server.
+const LINK_LIMIT = 30000; // characters; longer links get cut by chat apps and mail
+function packProgram(source, stdin) {
+  let bytes = "";
+  for (const b of new TextEncoder().encode(JSON.stringify([source, stdin]))) bytes += String.fromCharCode(b);
+  return btoa(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// The program in a link, or null when the text is not one (cut short, or made by hand).
+function unpackProgram(text) {
+  if (text.length > LINK_LIMIT) return null;
+  try {
+    const bytes = Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const got = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    if (!Array.isArray(got) || got.length !== 2 || !got.every((s) => typeof s === "string")) return null;
+    return { source: got[0], stdin: got[1] };
+  } catch (err) {
+    return null;
+  }
+}
+
 // For a question about a call result "f()": the reads that were its arguments.
 // Same as argument_reads in whence/engine.py, which explains it.
 function argumentReads(e, name) {
@@ -680,7 +701,7 @@ if (typeof document !== "undefined") {
     state.examples.forEach((ex, i) => {
       const b = el("button", "chip", ex.title);
       b.type = "button";
-      b.setAttribute("aria-pressed", String(i === state.index));
+      b.setAttribute("aria-pressed", String(i === state.index && ex.source === state.source));
       b.addEventListener("click", () => loadExample(i));
       box.append(b);
     });
@@ -716,7 +737,10 @@ if (typeof document !== "undefined") {
   function renderOutput() {
     const box = $("#output");
     box.replaceChildren();
-    if (!state.trace) return;
+    if (!state.trace) {
+      box.append(el("p", "out-line muted", "Press Run to see what it prints."));
+      return;
+    }
     for (const g of stdoutGroups(state.trace.stdout)) {
       const line = el("p", "out-line");
       box.append(line);
@@ -873,6 +897,8 @@ if (typeof document !== "undefined") {
   // ---- Examples and the editor. ----
   function loadExample(i) {
     cancelRun();
+    // The address must not go on naming a program that is no longer shown.
+    if (/^#[pe]=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     const ex = state.examples[i];
     state.index = i;
     state.title = ex.title;
@@ -896,9 +922,61 @@ if (typeof document !== "undefined") {
   }
 
   function closeEditor() {
+    if (!state.trace) return loadExample(state.index); // a program from a link that was never run
     state.editing = false;
     renderAll();
     $("#edit").focus();
+  }
+
+  // A program from a link is put in the editor and never run by itself: it is someone else's code.
+  function openLink() {
+    const [, kind, text] = /^#([pe])=(.*)$/.exec(location.hash) || [];
+    if (!kind) return false;
+    if (kind === "e") {
+      const i = state.examples.findIndex((ex) => ex.id === text);
+      if (i < 0) return false;
+      loadExample(i);
+      return true;
+    }
+    const got = unpackProgram(text);
+    if (!got) {
+      loadExample(0);
+      setStatus("That link did not hold a whole program. It may have been cut short, so ask for it again.");
+      return true;
+    }
+    cancelRun();
+    Object.assign(state, { source: got.source, stdin: got.stdin, stderr: [], trace: null, byId: new Map(), history: [], target: null, index: -1 });
+    state.title = "A program from a link";
+    state.hook = "Someone shared this program. Read it, then press Run.";
+    setThread(null);
+    setStatus("");
+    openEditor();
+    state.index = 0;
+    return true;
+  }
+
+  async function copyLink() {
+    const source = state.editing ? $("#src").value : state.source;
+    const stdin = state.editing ? $("#stdin").value : state.stdin;
+    const same = state.examples.find((ex) => ex.id && ex.source === source && (ex.stdin || "") === stdin);
+    const packed = same ? "" : packProgram(source, stdin);
+    if (packed.length > LINK_LIMIT) return setStatus("This program is too long for a link. Send it as a file.");
+    const url = `${location.origin}${location.pathname}#${same ? `e=${same.id}` : `p=${packed}`}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      flashShare("Link copied");
+      setStatus(same ? "" : "The link holds your whole program, so anyone who has it can read the code.");
+    } catch (err) {
+      history.replaceState(null, "", url);
+      setStatus("The browser blocked copying. The link is in the address bar now, so copy it from there.");
+    }
+  }
+
+  let flashTimer = 0;
+  function flashShare(text) {
+    clearTimeout(flashTimer);
+    $("#share").textContent = text;
+    flashTimer = setTimeout(() => { $("#share").textContent = "Copy link"; }, 2000);
   }
 
   async function loadExamples() {
@@ -915,7 +993,9 @@ if (typeof document !== "undefined") {
 
   async function start() {
     state.examples = await loadExamples();
-    loadExample(0);
+    if (!openLink()) loadExample(0);
+    window.addEventListener("hashchange", openLink);
+    $("#share").addEventListener("click", copyLink);
     $("#edit").addEventListener("click", openEditor);
     $("#cancel").addEventListener("click", closeEditor);
     $("#back").addEventListener("click", goBack);
@@ -939,5 +1019,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { why, likelyLines, passInfo, printedByEvent, describeEvent, outputPieces, defaultStart, explainNever, FIXTURE };
+  module.exports = { packProgram, unpackProgram, why, likelyLines, passInfo, printedByEvent, describeEvent, outputPieces, defaultStart, explainNever, FIXTURE };
 }
